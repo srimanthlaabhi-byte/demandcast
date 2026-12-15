@@ -1,0 +1,12 @@
+# How git stores files: text with LF line endings, whatever the
+# contributor's platform, and binary files as they are.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.parquet binary
+*.zip binary
+
+# Collapse generated lockfiles in pull request diffs.
+uv.lock linguist-generated=true

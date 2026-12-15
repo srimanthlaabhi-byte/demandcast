@@ -1,0 +1,50 @@
+# Ruff configuration: linting and formatting of the Python code. Rules are
+# listed explicitly, so that upgrading Ruff never enables new ones silently.
+
+target-version = "py312"
+line-length = 79
+# The modules of the project, which are imported as top-level packages
+# from the demandcast folder, and grouped after the third-party ones.
+src = ["demandcast"]
+
+[lint]
+select = [
+    # Errors, the length of the lines, warnings and Pyflakes.
+    "E4", "E501", "E7", "E9", "F", "W",
+    # Imports, docstrings and pandas.
+    "I", "TID", "D", "PD",
+    # Docstring parameters, returns and raises (pydoclint, preview rules).
+    "DOC102", "DOC201", "DOC202", "DOC402", "DOC403", "DOC501", "DOC502",
+    # Likely bugs, security, and modern, simpler and faster code.
+    "A", "ARG", "B", "BLE", "C4", "C90", "DTZ", "ERA", "FURB", "ICN", "ISC",
+    "N", "NPY", "PERF", "PIE", "PL", "PT", "RET", "RUF", "S", "SIM", "T20",
+    "TRY", "UP",
+]
+ignore = [
+    # Counts of returns, branches, arguments and statements: C90 limits the
+    # complexity of functions instead.
+    "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917",
+    # Literal numbers such as years and hours of the year.
+    "PLR2004",
+    # Named return values, which match the NumPy-style docstrings.
+    "RET504",
+    # Exception messages written where the exception is raised.
+    "TRY003",
+]
+explicit-preview-rules = true
+preview = true
+pydocstyle.convention = "numpy"
+pycodestyle.max-doc-length = 72
+pep8-naming.extend-ignore-names = ["X", "X_*"]
+# Turkish and Japanese characters in the column names and screens of data
+# sources.
+allowed-confusables = ["ı", "〔", "〕", "（", "）", "～"]
+
+[lint.per-file-ignores]
+"demandcast/tests/**" = ["S101"]
+# The functions of a data source take all the arguments that the
+# retrieval code passes, even those that a source does not need.
+"demandcast/retrievals/electricity_demand_data_sources/*.py" = ["ARG001"]
+
+[format]
+docstring-code-format = true
