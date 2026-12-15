@@ -1,0 +1,11 @@
+# New-issue page: issue forms only, with links for questions
+# (Discussions) and private vulnerability reports.
+
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/open-energy-transition/demandcast/discussions/new
+    about: Ask questions and discuss with other DemandCast community members in GitHub Discussions.
+  - name: Report a security vulnerability
+    url: https://github.com/open-energy-transition/demandcast/security/advisories/new
+    about: Report vulnerabilities privately instead of opening a public issue.
